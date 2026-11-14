@@ -138,6 +138,16 @@ enum L10n {
 
     // MARK: - Onboarding
     enum Onboarding {
+        enum StopSearching {
+            static var title: String { "onboarding.stopSearching.title".l10n() }
+            static var subtitle: String { "onboarding.stopSearching.subtitle".l10n() }
+        }
+
+        enum Language {
+            static var switchToRomanian: String { "onboarding.language.switchToRomanian".l10n() }
+            static var switchToEnglish: String { "onboarding.language.switchToEnglish".l10n() }
+        }
+
         enum Welcome {
             static var title: String { "onboarding.welcome.title".l10n() }
             static var subtitle: String { "onboarding.welcome.subtitle".l10n() }
@@ -280,6 +290,13 @@ enum L10n {
             static var title: String { "onboarding.notifications.title".l10n() }
             static var subtitle: String { "onboarding.notifications.subtitle".l10n() }
             static var allow: String { "onboarding.notifications.allow".l10n() }
+        }
+
+        enum Ready {
+            static var genericTitle: String { "onboarding.ready.genericTitle".l10n() }
+            static func title(_ name: String) -> String {
+                "onboarding.ready.titleFormat".l10n(args: [name])
+            }
         }
 
         enum HealthData {

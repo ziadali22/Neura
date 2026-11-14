@@ -30,9 +30,17 @@
 "common.notSet" = "Nesetat";
 "common.confirm" = "Confirmă";
 
+// MARK: - Onboarding Stop Searching
+"onboarding.stopSearching.title" = "Documentele tale medicale sunt peste tot";
+"onboarding.stopSearching.subtitle" = "Dar când ai nevoie de ele, nu le găsești nicăieri.";
+
+// MARK: - Onboarding Language
+"onboarding.language.switchToRomanian" = "Treci la română";
+"onboarding.language.switchToEnglish" = "Switch to English";
+
 // MARK: - Onboarding Welcome
-"onboarding.welcome.title" = "Bun venit în Neura";
-"onboarding.welcome.subtitle" = "Stochează, organizează și distribuie dosarele tale medicale într-un loc sigur.";
+"onboarding.welcome.title" = "Începe cu Neura";
+"onboarding.welcome.subtitle" = "Tot ce are nevoie medicul tău, mereu cu tine.";
 "onboarding.welcome.continueApple" = "Continuă cu Apple";
 "onboarding.welcome.continueGoogle" = "Continuă cu Google";
 "onboarding.welcome.encrypted" = "Criptare end-to-end";
@@ -45,6 +53,11 @@
 "onboarding.storeAndShare.q3" = "Când ai făcut ultima analiză de sânge?";
 "onboarding.storeAndShare.q4" = "Ai rezultatele la tine?";
 "onboarding.storeAndShare.q5" = "Ai afecțiuni cronice?";
+
+// MARK: - Onboarding QR Share
+"onboarding.qrShare.title" = "Nu mai repeta istoricul medical";
+"onboarding.qrShare.subtitle" = "Distribuie-l cu medicul tău în câteva secunde.";
+"onboarding.qrShare.mediaAccessibility" = "Demonstrație de partajare a unui document prin QR";
 
 // MARK: - Onboarding Records Location
 "onboarding.recordsLocation.title" = "Unde îți ții de obicei dosarele medicale?";
@@ -67,16 +80,16 @@
 "onboarding.calendarStep.subtitle" = "Urmărește medicamentele, programările și evenimentele medicale într-un singur loc.";
 
 // MARK: - Onboarding Privacy
-"onboarding.privacy.title" = "Datele tale de sănătate\nsunt private și securizate";
-"onboarding.privacy.subtitle" = "Documentele tale sunt criptate și stocate în siguranță. Numai tu controlezi ce distribui.";
+"onboarding.privacy.title" = "Datele tale medicale, în siguranță";
+"onboarding.privacy.subtitle" = "Totul este criptat și accesibil doar cu acordul tău.";
 
 // MARK: - Onboarding Medical Areas
 "onboarding.medicalAreas.title" = "Ce domenii medicale\nte privesc?";
 "onboarding.medicalAreas.subtitle" = "Selectează câteva pentru a-ți organiza dosarele medicale. Poți modifica oricând.";
 
 // MARK: - Onboarding Profile
-"onboarding.profile.title" = "Creează-ți\nprofilul de sănătate";
-"onboarding.profile.subtitle" = "Doar elementele de bază — poți adăuga mai mult ulterior.";
+"onboarding.profile.title" = "Hai să-ți creăm Cardul de Sănătate";
+"onboarding.profile.subtitle" = "Începe cu elementele de bază. Poți edita totul mai târziu.";
 "onboarding.profile.fullName" = "Nume complet";
 "onboarding.profile.fullNamePlaceholder" = "Numele tău complet";
 "onboarding.profile.dateOfBirth" = "Data nașterii";
@@ -95,8 +108,8 @@
 "onboarding.location.detecting" = "Se detectează locația…";
 
 // MARK: - Onboarding Profile Card
-"onboarding.profileCardIntro.title" = "Cunoaște-ți Cardul de Sănătate";
-"onboarding.profileCardIntro.subtitle" = "Tot ce are nevoie un medic să știe despre tine, într-un singur loc, gata de partajat în câteva secunde.";
+"onboarding.profileCardIntro.title" = "Acum, ai totul la îndemână";
+"onboarding.profileCardIntro.subtitle" = "Toate informațiile despre sănătatea ta, într-un singur loc.";
 "onboarding.profileCard.title" = "Cardul tău de profil";
 "onboarding.profileCard.subtitle" = "Așa apare profilul tău pe ecranul principal. Numai tu îl poți vedea — nu se distribuie niciodată medicilor.";
 "onboarding.profileCard.useThisCard" = "Folosește acest card";
@@ -115,8 +128,8 @@
 "onboarding.emergency.bloodTypePlaceholder" = "Grupa sanguină";
 
 // MARK: - Onboarding Biometrics
-"onboarding.biometrics.title" = "Protejează-ți\nprofilul de sănătate";
-"onboarding.biometrics.subtitleFormat" = "Folosește %@ pentru a bloca profilul, astfel încât doar tu să îl poți accesa.";
+"onboarding.biometrics.title" = "Protejează-ți Cardul de Sănătate";
+"onboarding.biometrics.subtitleFormat" = "Folosește %@ ca să-ți păstrezi dosarele medicale private pe acest dispozitiv.";
 "onboarding.biometrics.enableFormat" = "Activează %@";
 
 // MARK: - Onboarding Emergency Card
@@ -130,11 +143,11 @@
 
 // MARK: - Onboarding Health Kit
 "onboarding.healthKit.title" = "Conectează-te la\nApple Health";
-"onboarding.healthKit.subtitle" = "Completează automat profilul de sănătate fără să tastezi.";
+"onboarding.healthKit.subtitle" = "Importă date de sănătate de bază, precum înălțimea și greutatea, ca să-ți completezi profilul mai rapid.";
 "onboarding.healthKit.importHeight" = "Importă înălțimea ta";
-"onboarding.healthKit.importHeightSub" = "Preluat automat din Apple Health";
+"onboarding.healthKit.importHeightSub" = "Rămâne actualizat cu ultima citire.";
 "onboarding.healthKit.importWeight" = "Importă greutatea ta";
-"onboarding.healthKit.importWeightSub" = "Se actualizează cu ultima citire";
+"onboarding.healthKit.importWeightSub" = "Preluat automat din Apple Health.";
 "onboarding.healthKit.importSex" = "Importă sexul biologic";
 "onboarding.healthKit.importSexSub" = "Folosit pentru context medical în rapoarte";
 "onboarding.healthKit.privacyNote" = "Tu controlezi ce citește Neura. Datele rămân pe dispozitivul tău și nu sunt partajate niciodată.";
@@ -144,6 +157,10 @@
 "onboarding.notifications.title" = "Rămâi la curent";
 "onboarding.notifications.subtitle" = "Primește memento-uri ca să-ți menții profilul de sănătate actualizat.";
 "onboarding.notifications.allow" = "Permite notificările";
+
+// MARK: - Onboarding Ready
+"onboarding.ready.titleFormat" = "%@, ești gata";
+"onboarding.ready.genericTitle" = "Ești gata";
 
 // MARK: - Onboarding Health Data
 "onboarding.healthData.title" = "Am găsit datele tale";

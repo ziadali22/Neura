@@ -30,9 +30,17 @@
 "common.notSet" = "غير محدد";
 "common.confirm" = "تأكيد";
 
+// MARK: - Onboarding Stop Searching
+"onboarding.stopSearching.title" = "سجلاتك الطبية في كل مكان";
+"onboarding.stopSearching.subtitle" = "لكن عندما تحتاجها، لا تجدها في أي مكان.";
+
+// MARK: - Onboarding Language
+"onboarding.language.switchToRomanian" = "التبديل إلى الرومانية";
+"onboarding.language.switchToEnglish" = "التبديل إلى الإنجليزية";
+
 // MARK: - Onboarding Welcome
-"onboarding.welcome.title" = "مرحباً بك في Neura";
-"onboarding.welcome.subtitle" = "خزّن سجلاتك الطبية ونظّمها وشاركها في مكان واحد آمن.";
+"onboarding.welcome.title" = "ابدأ مع Neura";
+"onboarding.welcome.subtitle" = "كل ما يحتاجه طبيبك، دائماً معك.";
 "onboarding.welcome.continueApple" = "المتابعة عبر Apple";
 "onboarding.welcome.continueGoogle" = "المتابعة عبر Google";
 "onboarding.welcome.encrypted" = "تشفير من طرف إلى طرف";
@@ -45,6 +53,11 @@
 "onboarding.storeAndShare.q3" = "متى كانت آخر مرة أجريت فيها تحليل دم؟";
 "onboarding.storeAndShare.q4" = "هل نتائج التحليل معك الآن؟";
 "onboarding.storeAndShare.q5" = "هل تعاني من أي أمراض مزمنة؟";
+
+// MARK: - Onboarding QR Share
+"onboarding.qrShare.title" = "لا تشرح في كل زيارة";
+"onboarding.qrShare.subtitle" = "شارك تاريخك مع طبيبك في ثوانٍ.";
+"onboarding.qrShare.mediaAccessibility" = "عرض توضيحي لمشاركة مستند عبر رمز QR";
 
 // MARK: - Onboarding Records Location
 "onboarding.recordsLocation.title" = "أين تحتفظ عادةً بسجلاتك الطبية؟";
@@ -67,16 +80,16 @@
 "onboarding.calendarStep.subtitle" = "تتبّع الأدوية والمواعيد والأحداث الطبية في مكان واحد.";
 
 // MARK: - Onboarding Privacy
-"onboarding.privacy.title" = "بياناتك الصحية\nخاصة وآمنة";
-"onboarding.privacy.subtitle" = "مستنداتك مشفّرة ومحفوظة بأمان. أنت فقط من يتحكم في ما تشاركه.";
+"onboarding.privacy.title" = "مكان آمن لسجلاتك الطبية";
+"onboarding.privacy.subtitle" = "كل شيء مشفّر ولا يظهر إلا بإذنك.";
 
 // MARK: - Onboarding Medical Areas
 "onboarding.medicalAreas.title" = "ما المجالات الطبية\nذات الصلة بك؟";
 "onboarding.medicalAreas.subtitle" = "اختر بعضها لتنظيم سجلاتك الطبية. يمكنك تغيير ذلك في أي وقت.";
 
 // MARK: - Onboarding Profile
-"onboarding.profile.title" = "أنشئ\nملفك الصحي";
-"onboarding.profile.subtitle" = "الأساسيات فقط — يمكنك إضافة المزيد لاحقاً.";
+"onboarding.profile.title" = "لنُنشئ بطاقتك الصحية";
+"onboarding.profile.subtitle" = "ابدأ بالأساسيات. يمكنك تعديل كل شيء لاحقاً.";
 "onboarding.profile.fullName" = "الاسم الكامل";
 "onboarding.profile.fullNamePlaceholder" = "اسمك الكامل";
 "onboarding.profile.dateOfBirth" = "تاريخ الميلاد";
@@ -96,7 +109,7 @@
 
 // MARK: - Onboarding Profile Card
 "onboarding.profileCardIntro.title" = "تعرّف على بطاقتك الصحية";
-"onboarding.profileCardIntro.subtitle" = "كل ما يحتاجه الطبيب لمعرفته عنك في مكان واحد، جاهز للمشاركة في ثوانٍ.";
+"onboarding.profileCardIntro.subtitle" = "كل معلومات صحتك، في مكان واحد.";
 "onboarding.profileCard.title" = "بطاقة ملفك الشخصي";
 "onboarding.profileCard.subtitle" = "هكذا يظهر ملفك على شاشتك الرئيسية. أنت فقط من يراه — لا يُشارَك مع الأطباء أبداً.";
 "onboarding.profileCard.useThisCard" = "استخدم هذه البطاقة";
@@ -115,8 +128,8 @@
 "onboarding.emergency.bloodTypePlaceholder" = "فصيلة الدم";
 
 // MARK: - Onboarding Biometrics
-"onboarding.biometrics.title" = "احمِ\nملفك الصحي";
-"onboarding.biometrics.subtitleFormat" = "استخدم %@ لقفل ملفك حتى تكون أنت وحدك من يصل إليه.";
+"onboarding.biometrics.title" = "احمِ بطاقتك الصحية";
+"onboarding.biometrics.subtitleFormat" = "استخدم %@ لإبقاء سجلاتك الطبية خاصة على هذا الجهاز.";
 "onboarding.biometrics.enableFormat" = "تفعيل %@";
 
 // MARK: - Onboarding Emergency Card
@@ -130,11 +143,11 @@
 
 // MARK: - Onboarding Health Kit
 "onboarding.healthKit.title" = "اتصل بـ\nApple Health";
-"onboarding.healthKit.subtitle" = "امأ ملفك الصحي تلقائياً دون الحاجة للكتابة.";
+"onboarding.healthKit.subtitle" = "استورد بيانات صحية أساسية مثل الطول والوزن لإكمال ملفك أسرع.";
 "onboarding.healthKit.importHeight" = "استيراد طولك";
-"onboarding.healthKit.importHeightSub" = "يُسحب من Apple Health تلقائياً";
+"onboarding.healthKit.importHeightSub" = "يبقى محدّثاً بآخر قراءة.";
 "onboarding.healthKit.importWeight" = "استيراد وزنك";
-"onboarding.healthKit.importWeightSub" = "يبقى محدثاً بآخر قراءة";
+"onboarding.healthKit.importWeightSub" = "يُسحب من Apple Health تلقائياً.";
 "onboarding.healthKit.importSex" = "استيراد الجنس البيولوجي";
 "onboarding.healthKit.importSexSub" = "يُستخدم للسياق الطبي في التقارير";
 "onboarding.healthKit.privacyNote" = "أنت من يتحكم فيما يقرأه Neura. تبقى البيانات على جهازك ولا تُشارَك أبداً.";
@@ -144,6 +157,10 @@
 "onboarding.notifications.title" = "ابقَ على اطلاع";
 "onboarding.notifications.subtitle" = "احصل على تذكيرات للحفاظ على ملفك الصحي محدثاً.";
 "onboarding.notifications.allow" = "السماح بالإشعارات";
+
+// MARK: - Onboarding Ready
+"onboarding.ready.titleFormat" = "%@، أنت جاهز";
+"onboarding.ready.genericTitle" = "أنت جاهز";
 
 // MARK: - Onboarding Health Data
 "onboarding.healthData.title" = "وجدنا بياناتك";

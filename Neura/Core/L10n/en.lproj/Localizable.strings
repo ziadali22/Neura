@@ -30,9 +30,17 @@
 "common.notSet" = "Not set";
 "common.confirm" = "Confirm";
 
+// MARK: - Onboarding Stop Searching
+"onboarding.stopSearching.title" = "Your medical records are everywhere";
+"onboarding.stopSearching.subtitle" = "But when you need them, they're nowhere to be found.";
+
+// MARK: - Onboarding Language
+"onboarding.language.switchToRomanian" = "Switch to Romanian";
+"onboarding.language.switchToEnglish" = "Switch to English";
+
 // MARK: - Onboarding Welcome
-"onboarding.welcome.title" = "Welcome to Neura";
-"onboarding.welcome.subtitle" = "Store, organize, and share your medical records in one secure place.";
+"onboarding.welcome.title" = "Start with Neura";
+"onboarding.welcome.subtitle" = "Everything your doctor needs, always with you.";
 "onboarding.welcome.continueApple" = "Continue with Apple";
 "onboarding.welcome.continueGoogle" = "Continue with Google";
 "onboarding.welcome.encrypted" = "End-to-end encrypted";
@@ -55,8 +63,8 @@
 "onboarding.recordsLocation.everywhere" = "Everywhere";
 
 // MARK: - Onboarding QR Share
-"onboarding.qrShare.title" = "Share only what your doctor needs";
-"onboarding.qrShare.subtitle" = "Create a private link or QR code and choose exactly which details and documents are visible.";
+"onboarding.qrShare.title" = "Don’t explain at every visit";
+"onboarding.qrShare.subtitle" = "Share your history with your doctor in seconds.";
 "onboarding.qrShare.mediaAccessibility" = "Demonstration of sharing a document via QR code";
 
 // MARK: - Onboarding Calendar
@@ -72,16 +80,16 @@
 "onboarding.documentScan.subtitle" = "Point your camera at any medical document and Neura files it for you automatically.";
 
 // MARK: - Onboarding Privacy
-"onboarding.privacy.title" = "Your health data is\nprivate and secure";
-"onboarding.privacy.subtitle" = "Your documents are encrypted and stored securely. Only you control what you share.";
+"onboarding.privacy.title" = "A safe place for your medical records";
+"onboarding.privacy.subtitle" = "Everything is encrypted and only visible with your permission.";
 
 // MARK: - Onboarding Medical Areas
 "onboarding.medicalAreas.title" = "Which medical areas\nare relevant to you?";
 "onboarding.medicalAreas.subtitle" = "Select a few to organize your medical records. You can change this anytime.";
 
 // MARK: - Onboarding Profile
-"onboarding.profile.title" = "Create your\nhealth profile";
-"onboarding.profile.subtitle" = "Just the basics — you can add more later.";
+"onboarding.profile.title" = "Let’s create your Health Card";
+"onboarding.profile.subtitle" = "Start with the basics. You can edit everything later.";
 "onboarding.profile.fullName" = "Full Name";
 "onboarding.profile.fullNamePlaceholder" = "Your full name";
 "onboarding.profile.dateOfBirth" = "Date of Birth";
@@ -101,7 +109,7 @@
 
 // MARK: - Onboarding Profile Card
 "onboarding.profileCardIntro.title" = "Meet your Health Card";
-"onboarding.profileCardIntro.subtitle" = "Everything a doctor needs to know about you in one place, ready to share in seconds.";
+"onboarding.profileCardIntro.subtitle" = "Everything about your health, in one place.";
 "onboarding.profileCard.title" = "Make yours";
 "onboarding.profileCard.subtitle" = "Choose a design that feels like you. You can change it anytime.";
 "onboarding.profileCard.useThisCard" = "Use this card";
@@ -120,8 +128,8 @@
 "onboarding.emergency.bloodTypePlaceholder" = "Blood type";
 
 // MARK: - Onboarding Biometrics
-"onboarding.biometrics.title" = "Protect your\nhealth profile";
-"onboarding.biometrics.subtitleFormat" = "Use %@ to lock your profile so only you can access it.";
+"onboarding.biometrics.title" = "Protect your Health Card";
+"onboarding.biometrics.subtitleFormat" = "Use %@ to keep your medical records private on this device.";
 "onboarding.biometrics.enableFormat" = "Enable %@";
 
 // MARK: - Onboarding Emergency Card
@@ -135,11 +143,11 @@
 
 // MARK: - Onboarding Health Kit
 "onboarding.healthKit.title" = "Connect Apple Health";
-"onboarding.healthKit.subtitle" = "Automatically fill in your health profile without typing.";
+"onboarding.healthKit.subtitle" = "Import basic health data like height and weight to complete your profile faster.";
 "onboarding.healthKit.importHeight" = "Import your height";
-"onboarding.healthKit.importHeightSub" = "Pulled from Apple Health automatically";
+"onboarding.healthKit.importHeightSub" = "Stays up to date with your last reading.";
 "onboarding.healthKit.importWeight" = "Import your weight";
-"onboarding.healthKit.importWeightSub" = "Stays up to date with your latest reading";
+"onboarding.healthKit.importWeightSub" = "Pulled from Apple Health automatically.";
 "onboarding.healthKit.importSex" = "Import biological sex";
 "onboarding.healthKit.importSexSub" = "Used for medical context in reports";
 "onboarding.healthKit.privacyNote" = "You control what Neura reads. Data stays on your device and is never shared.";
@@ -149,6 +157,10 @@
 "onboarding.notifications.title" = "Stay updated";
 "onboarding.notifications.subtitle" = "Get reminders to keep your health profile up to date.";
 "onboarding.notifications.allow" = "Allow notifications";
+
+// MARK: - Onboarding Ready
+"onboarding.ready.titleFormat" = "%@, you’re ready";
+"onboarding.ready.genericTitle" = "You’re ready";
 
 // MARK: - Onboarding Health Data
 "onboarding.healthData.title" = "We found your data";
