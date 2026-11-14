@@ -2,6 +2,7 @@ import SwiftUI
 
 struct OnboardingProfileStep: View {
     @ObservedObject var viewModel: OnboardingViewModel
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var appeared = false
     @State private var showDatePicker = false
     @State private var selectedDay = 1
@@ -40,7 +41,7 @@ struct OnboardingProfileStep: View {
         }
         .task {
             try? await Task.sleep(for: .milliseconds(100))
-            withAnimation(.spring(response: 0.5, dampingFraction: 0.85)) { appeared = true }
+            withAnimation(reduceMotion ? .none : .spring(response: 0.5, dampingFraction: 0.85)) { appeared = true }
         }
     }
 

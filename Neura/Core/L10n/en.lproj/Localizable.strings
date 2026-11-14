@@ -99,7 +99,7 @@
 "onboarding.profile.year" = "Year";
 
 // MARK: - Onboarding Location
-"onboarding.location.title" = "Where are\nyou based?";
+"onboarding.location.title" = "Where are you located?";
 "onboarding.location.subtitle" = "Your location appears on your health profile card.";
 "onboarding.location.city" = "City";
 "onboarding.location.cityPlaceholder" = "e.g. Iași";

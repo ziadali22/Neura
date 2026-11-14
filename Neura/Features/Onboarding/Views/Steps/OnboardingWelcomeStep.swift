@@ -14,9 +14,9 @@ struct OnboardingWelcomeStep: View {
             Image(.logo)
                 .resizable()
                 .renderingMode(.original)
-                .aspectRatio(contentMode: .fill)
-                .foregroundStyle(.white)
-                .frame(width: 96, height: 96)
+                .aspectRatio(contentMode: .fit)
+                .frame(width: 120, height: 120)
+                .accessibilityHidden(true)
 
             Spacer()
             Spacer()
@@ -63,7 +63,7 @@ struct OnboardingWelcomeStep: View {
                     }
                     .buttonStyle(ScaleButtonStyle())
                     .disabled(viewModel.isSigningIn)
-                    .accessibilityLabel("Continue with Apple")
+                    .accessibilityLabel(L10n.Onboarding.Welcome.continueApple)
 
                     Button {
                         loadingProvider = .google
@@ -88,7 +88,7 @@ struct OnboardingWelcomeStep: View {
                     }
                     .buttonStyle(ScaleButtonStyle())
                     .disabled(viewModel.isSigningIn)
-                    .accessibilityLabel("Continue with Google")
+                    .accessibilityLabel(L10n.Onboarding.Welcome.continueGoogle)
 
                     // Error message
                     if let error = viewModel.authError {
@@ -110,7 +110,7 @@ struct OnboardingWelcomeStep: View {
                     Text(L10n.Onboarding.Welcome.encrypted)
                         .font(.captionS)
                 }
-                .foregroundStyle(.black)
+                .foregroundStyle(.white.opacity(0.85))
                 .padding(.top, 24)
                 .padding(.bottom, 24)
             }
