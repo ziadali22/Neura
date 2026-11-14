@@ -105,24 +105,6 @@ enum BloodType: String, CaseIterable, Identifiable {
     var id: String { rawValue }
 }
 
-// MARK: - Goals (kept for existing GoalsStep view)
-
-enum UserGoal: String, CaseIterable, Identifiable {
-    case trackRecords   = "Track medical records"
-    case storeDocuments = "Store documents"
-    case emergencyInfo  = "Emergency information"
-    case shareReports   = "Share with doctors"
-    var id: String { rawValue }
-    var icon: String {
-        switch self {
-        case .trackRecords:   "doc.text.fill"
-        case .storeDocuments: "folder.fill"
-        case .emergencyInfo:  "staroflife.fill"
-        case .shareReports:   "square.and.arrow.up.fill"
-        }
-    }
-}
-
 // MARK: - Medical Areas
 
 enum MedicalArea: String, CaseIterable, Identifiable {
@@ -172,7 +154,6 @@ struct OnboardingState {
     var bloodType: BloodType? = nil
     var emergencyContactName: String = ""
     var emergencyContactPhone: String = ""
-    var goals: Set<UserGoal> = []
     var medicalAreas: Set<MedicalArea> = []
     var city: String = ""
     var country: String = ""

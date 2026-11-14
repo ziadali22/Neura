@@ -46,47 +46,14 @@
 "onboarding.welcome.continueGoogle" = "المتابعة عبر Google";
 "onboarding.welcome.encrypted" = "تشفير من طرف إلى طرف";
 
-// MARK: - Onboarding Store & Share
-"onboarding.storeAndShare.title" = "يبدو مألوفاً؟";
-"onboarding.storeAndShare.subtitle" = "لا مزيد من التخبط في البحث عن الإجابات.";
-"onboarding.storeAndShare.q1" = "ما الأدوية التي تتناولها؟";
-"onboarding.storeAndShare.q2" = "هل لديك أي حساسية؟";
-"onboarding.storeAndShare.q3" = "متى كانت آخر مرة أجريت فيها تحليل دم؟";
-"onboarding.storeAndShare.q4" = "هل نتائج التحليل معك الآن؟";
-"onboarding.storeAndShare.q5" = "هل تعاني من أي أمراض مزمنة؟";
-
 // MARK: - Onboarding QR Share
 "onboarding.qrShare.title" = "لا تشرح في كل زيارة";
 "onboarding.qrShare.subtitle" = "شارك تاريخك مع طبيبك في ثوانٍ.";
 "onboarding.qrShare.mediaAccessibility" = "عرض توضيحي لمشاركة مستند عبر رمز QR";
 
-// MARK: - Onboarding Records Location
-"onboarding.recordsLocation.title" = "أين تحتفظ عادةً بسجلاتك الطبية؟";
-"onboarding.recordsLocation.email" = "البريد الإلكتروني";
-"onboarding.recordsLocation.whatsapp" = "واتساب";
-"onboarding.recordsLocation.folder" = "مجلدات على هاتفي";
-"onboarding.recordsLocation.shelf" = "رف أو خزانة";
-"onboarding.recordsLocation.everywhere" = "في كل مكان";
-
-// MARK: - Onboarding Statistics
-"onboarding.statistics.number" = "١٢ مليون";
-"onboarding.statistics.body" = "حالة تشخيص خاطئ كل عام. معظمها كان يمكن تفاديه لو امتلك الأطباء الصورة الكاملة";
-
-// MARK: - Onboarding Document Scan
-"onboarding.documentScan.title" = "امسح، نظّم\nوشارك سجلاتك";
-"onboarding.documentScan.subtitle" = "وجّه كاميرتك نحو أي مستند طبي وسيقوم Neura بحفظه لك تلقائياً.";
-
-// MARK: - Onboarding Calendar
-"onboarding.calendarStep.title" = "ابدأ جدولك الزمني الصحي";
-"onboarding.calendarStep.subtitle" = "تتبّع الأدوية والمواعيد والأحداث الطبية في مكان واحد.";
-
 // MARK: - Onboarding Privacy
 "onboarding.privacy.title" = "مكان آمن لسجلاتك الطبية";
 "onboarding.privacy.subtitle" = "كل شيء مشفّر ولا يظهر إلا بإذنك.";
-
-// MARK: - Onboarding Medical Areas
-"onboarding.medicalAreas.title" = "ما المجالات الطبية\nذات الصلة بك؟";
-"onboarding.medicalAreas.subtitle" = "اختر بعضها لتنظيم سجلاتك الطبية. يمكنك تغيير ذلك في أي وقت.";
 
 // MARK: - Onboarding Profile
 "onboarding.profile.title" = "لنُنشئ بطاقتك الصحية";
@@ -111,22 +78,6 @@
 // MARK: - Onboarding Profile Card
 "onboarding.profileCardIntro.title" = "تعرّف على بطاقتك الصحية";
 "onboarding.profileCardIntro.subtitle" = "كل معلومات صحتك، في مكان واحد.";
-"onboarding.profileCard.title" = "بطاقة ملفك الشخصي";
-"onboarding.profileCard.subtitle" = "هكذا يظهر ملفك على شاشتك الرئيسية. أنت فقط من يراه — لا يُشارَك مع الأطباء أبداً.";
-"onboarding.profileCard.useThisCard" = "استخدم هذه البطاقة";
-"onboarding.profileCard.yourCity" = "مدينتك";
-
-// MARK: - Onboarding Emergency
-"onboarding.emergency.title" = "أنشئ\nbطاقتك الطارئة";
-"onboarding.emergency.subtitle" = "يمكن للمسعفين الاطلاع على هذه المعلومات في حالات الطوارئ.";
-"onboarding.emergency.contactName" = "اسم جهة اتصال الطوارئ";
-"onboarding.emergency.contactNamePlaceholder" = "مثال: سارة أحمد";
-"onboarding.emergency.phone" = "رقم الهاتف";
-"onboarding.emergency.phonePlaceholder" = "+966 5XX XXX XXXX";
-"onboarding.emergency.bloodType" = "فصيلة الدم (اختياري)";
-"onboarding.emergency.yourNamePlaceholder" = "اسمك";
-"onboarding.emergency.contactPlaceholder" = "جهة اتصال الطوارئ";
-"onboarding.emergency.bloodTypePlaceholder" = "فصيلة الدم";
 
 // MARK: - Onboarding Biometrics
 "onboarding.biometrics.title" = "احمِ بطاقتك الصحية";
@@ -163,15 +114,6 @@
 "onboarding.ready.titleFormat" = "%@، أنت جاهز";
 "onboarding.ready.genericTitle" = "أنت جاهز";
 
-// MARK: - Onboarding Health Data
-"onboarding.healthData.title" = "وجدنا بياناتك";
-"onboarding.healthData.subtitle" = "إليك ما جلبناه من Apple Health:";
-"onboarding.healthData.height" = "الطول";
-"onboarding.healthData.weight" = "الوزن";
-"onboarding.healthData.biologicalSex" = "الجنس البيولوجي";
-"onboarding.healthData.useThisData" = "استخدم هذه البيانات";
-"onboarding.healthData.enterManually" = "إدخال يدوي بدلاً من ذلك";
-
 // MARK: - Onboarding Medical
 "onboarding.medical.title" = "تاريخك\nالصحي";
 "onboarding.medical.subtitle" = "أضف بعض المدخلات للبدء — يمكنك التعديل لاحقاً دائماً.";
@@ -181,45 +123,6 @@
 "onboarding.medical.allergiesPlaceholder" = "مثال: الفول السوداني، البنسلين";
 "onboarding.medical.conditions" = "الحالات المرضية";
 "onboarding.medical.conditionsPlaceholder" = "مثال: ارتفاع ضغط الدم، السكري";
-
-// MARK: - Onboarding Documents
-"onboarding.documents.title" = "سجلاتك،\nدائماً في متناول يدك";
-"onboarding.documents.subtitle" = "أضف الوصفات الطبية ونتائج المختبر والتقارير. Neura ينظّم كل شيء ويجعله جاهزاً للمشاركة.";
-"onboarding.documents.scanTitle" = "مسح في ثوانٍ";
-"onboarding.documents.scanSubtitle" = "وجّه كاميرتك وسيرتّب Neura الملف تلقائياً.";
-"onboarding.documents.categorizeTitle" = "تصنيف تلقائي";
-"onboarding.documents.categorizeSubtitle" = "المستندات مرتبة حسب النوع لتجدها بسرعة.";
-"onboarding.documents.qrTitle" = "مشاركة عبر رمز QR";
-"onboarding.documents.qrSubtitle" = "أنشئ رابطاً آمناً لطبيبك بنقرة واحدة.";
-
-// MARK: - Onboarding Goals
-"onboarding.goals.title" = "لماذا ستستخدم\nNeura؟";
-"onboarding.goals.subtitle" = "اختر كل ما ينطبق";
-
-// MARK: - Onboarding Calculating
-"onboarding.calculating.building" = "جارٍ بناء\nملفك في Neura…";
-"onboarding.calculating.personalizing" = "نخصّص تجربتك…";
-"onboarding.calculating.allSet" = "كل شيء جاهز!";
-"onboarding.calculating.allSetNameFormat" = "كل شيء جاهز، %@!";
-"onboarding.calculating.welcome" = "مرحباً بك في حياة صحية أفضل.";
-"onboarding.calculating.profileCreatedFormat" = "تم إنشاء الملف لـ %@";
-"onboarding.calculating.medicalAreaSingle" = "تم تتبع مجال طبي واحد";
-"onboarding.calculating.medicalAreaFormat" = "تم تتبع %d مجالات طبية";
-"onboarding.calculating.emergencyContact" = "تم حفظ جهة اتصال الطوارئ";
-"onboarding.calculating.healthConnected" = "تم ربط Apple Health";
-"onboarding.calculating.healthEntrySingle" = "تم إضافة مدخل صحي واحد";
-"onboarding.calculating.healthEntryFormat" = "تم إضافة %d مدخلات صحية";
-"onboarding.calculating.healthCardReady" = "البطاقة الصحية جاهزة";
-"onboarding.calculating.progressFormat" = "%d من %d تم ضبطها";
-"onboarding.scanning.scanLabel" = "مسح";
-"onboarding.scanning.scanSubtitleText" = "صوّب نحو أي مستند";
-"onboarding.scanning.organizeLabel" = "تنظيم";
-"onboarding.scanning.organizeSubtitle" = "تصنيف تلقائي حسب النوع";
-"onboarding.scanning.shareLabel" = "مشاركة";
-"onboarding.scanning.shareSubtitleText" = "أرسل إلى طبيبك فوراً";
-"onboarding.scanning.scanning" = "جارٍ المسح…";
-"onboarding.scanning.bloodTest" = "فحص الدم";
-"onboarding.scanning.readyToShare" = "جاهز للمشاركة";
 
 // MARK: - Tab Bar
 "tabBar.profile" = "الملف الشخصي";
@@ -256,7 +159,6 @@
 "home.appUpdate.subtitleFormat" = "الإصدار %@ متوفر الآن مع أحدث التحسينات.";
 "home.appUpdate.updateNow" = "تحديث الآن";
 
-// MARK: - Emergency
 "emergency.title" = "بطاقة الطوارئ";
 "emergency.subtitle" = "وصول سريع إلى المعلومات الصحية الحيوية";
 "emergency.inCaseOf" = "في حالة";
@@ -265,7 +167,6 @@
 "emergency.callContact" = "الاتصال بجهة الطوارئ";
 "emergency.share" = "مشاركة";
 
-// MARK: - Documents
 "documents.title" = "المستندات";
 "documents.deselectAll" = "إلغاء تحديد الكل";
 "documents.selectAll" = "تحديد الكل";
@@ -666,7 +567,6 @@
 "medicalSpecialization.urology" = "المسالك البولية";
 "medicalSpecialization.other" = "أخرى";
 
-// MARK: - Calendar
 "calendar.title" = "التقويم";
 "calendar.promoTitle" = "تقويمك الصحي";
 "calendar.promoOpen" = "فتح";

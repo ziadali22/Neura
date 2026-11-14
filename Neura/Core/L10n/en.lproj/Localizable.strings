@@ -46,47 +46,14 @@
 "onboarding.welcome.continueGoogle" = "Continue with Google";
 "onboarding.welcome.encrypted" = "End-to-end encrypted";
 
-// MARK: - Onboarding Store & Share
-"onboarding.storeAndShare.title" = "Sound familiar?";
-"onboarding.storeAndShare.subtitle" = "Never scramble for answers again.";
-"onboarding.storeAndShare.q1" = "What medications are you on?";
-"onboarding.storeAndShare.q2" = "Any allergies?";
-"onboarding.storeAndShare.q3" = "When was your last blood test?";
-"onboarding.storeAndShare.q4" = "Do you have the results with you?";
-"onboarding.storeAndShare.q5" = "Any chronic conditions?";
-
-// MARK: - Onboarding Records Location
-"onboarding.recordsLocation.title" = "Where do you usually keep your medical records?";
-"onboarding.recordsLocation.email" = "Email";
-"onboarding.recordsLocation.whatsapp" = "WhatsApp";
-"onboarding.recordsLocation.folder" = "Folders on my phone";
-"onboarding.recordsLocation.shelf" = "Shelf";
-"onboarding.recordsLocation.everywhere" = "Everywhere";
-
 // MARK: - Onboarding QR Share
 "onboarding.qrShare.title" = "Don’t explain at every visit";
 "onboarding.qrShare.subtitle" = "Share your history with your doctor in seconds.";
 "onboarding.qrShare.mediaAccessibility" = "Demonstration of sharing a document via QR code";
 
-// MARK: - Onboarding Calendar
-"onboarding.calendarStep.title" = "Start your health timeline";
-"onboarding.calendarStep.subtitle" = "Track medication, appointments, and medical events in one place.";
-
-// MARK: - Onboarding Statistics
-"onboarding.statistics.number" = "12 million";
-"onboarding.statistics.body" = "misdiagnoses every year. Most could be prevented if doctors had the full picture";
-
-// MARK: - Onboarding Document Scan
-"onboarding.documentScan.title" = "Scan, organize\n& share records";
-"onboarding.documentScan.subtitle" = "Point your camera at any medical document and Neura files it for you automatically.";
-
 // MARK: - Onboarding Privacy
 "onboarding.privacy.title" = "A safe place for your medical records";
 "onboarding.privacy.subtitle" = "Everything is encrypted and only visible with your permission.";
-
-// MARK: - Onboarding Medical Areas
-"onboarding.medicalAreas.title" = "Which medical areas\nare relevant to you?";
-"onboarding.medicalAreas.subtitle" = "Select a few to organize your medical records. You can change this anytime.";
 
 // MARK: - Onboarding Profile
 "onboarding.profile.title" = "Let’s create your Health Card";
@@ -111,22 +78,6 @@
 // MARK: - Onboarding Profile Card
 "onboarding.profileCardIntro.title" = "Meet your Health Card";
 "onboarding.profileCardIntro.subtitle" = "Everything about your health, in one place.";
-"onboarding.profileCard.title" = "Make yours";
-"onboarding.profileCard.subtitle" = "Choose a design that feels like you. You can change it anytime.";
-"onboarding.profileCard.useThisCard" = "Use this card";
-"onboarding.profileCard.yourCity" = "Your City";
-
-// MARK: - Onboarding Emergency
-"onboarding.emergency.title" = "Set up your\nemergency card";
-"onboarding.emergency.subtitle" = "First responders can see this in an emergency.";
-"onboarding.emergency.contactName" = "Emergency Contact Name";
-"onboarding.emergency.contactNamePlaceholder" = "e.g. Sarah Johnson";
-"onboarding.emergency.phone" = "Phone Number";
-"onboarding.emergency.phonePlaceholder" = "+1 555 000 0000";
-"onboarding.emergency.bloodType" = "Blood Type (optional)";
-"onboarding.emergency.yourNamePlaceholder" = "Your name";
-"onboarding.emergency.contactPlaceholder" = "Emergency contact";
-"onboarding.emergency.bloodTypePlaceholder" = "Blood type";
 
 // MARK: - Onboarding Biometrics
 "onboarding.biometrics.title" = "Protect your Health Card";
@@ -163,15 +114,6 @@
 "onboarding.ready.titleFormat" = "%@, you’re ready";
 "onboarding.ready.genericTitle" = "You’re ready";
 
-// MARK: - Onboarding Health Data
-"onboarding.healthData.title" = "We found your data";
-"onboarding.healthData.subtitle" = "Here's what we pulled from Apple Health:";
-"onboarding.healthData.height" = "Height";
-"onboarding.healthData.weight" = "Weight";
-"onboarding.healthData.biologicalSex" = "Biological Sex";
-"onboarding.healthData.useThisData" = "Use This Data";
-"onboarding.healthData.enterManually" = "Enter manually instead";
-
 // MARK: - Onboarding Medical
 "onboarding.medical.title" = "Your health history";
 "onboarding.medical.subtitle" = "Add a few entries to get started — you can always edit later.";
@@ -181,45 +123,6 @@
 "onboarding.medical.allergiesPlaceholder" = "e.g. Peanuts, Penicillin";
 "onboarding.medical.conditions" = "Conditions";
 "onboarding.medical.conditionsPlaceholder" = "e.g. Hypertension, Diabetes";
-
-// MARK: - Onboarding Documents
-"onboarding.documents.title" = "Your records,\nalways at hand";
-"onboarding.documents.subtitle" = "Add prescriptions, lab results, and reports. Neura organizes everything and keeps it ready to share.";
-"onboarding.documents.scanTitle" = "Scan in seconds";
-"onboarding.documents.scanSubtitle" = "Point your camera and Neura files it automatically.";
-"onboarding.documents.categorizeTitle" = "Auto-categorized";
-"onboarding.documents.categorizeSubtitle" = "Documents sorted by type so you can find them fast.";
-"onboarding.documents.qrTitle" = "Share via QR code";
-"onboarding.documents.qrSubtitle" = "Generate a secure link for your doctor in one tap.";
-
-// MARK: - Onboarding Goals
-"onboarding.goals.title" = "What will you\nuse Neura for?";
-"onboarding.goals.subtitle" = "Select all that apply";
-
-// MARK: - Onboarding Calculating
-"onboarding.calculating.building" = "Building your\nNeura profile…";
-"onboarding.calculating.personalizing" = "Personalising your experience…";
-"onboarding.calculating.allSet" = "You're all set!";
-"onboarding.calculating.allSetNameFormat" = "You're all set, %@!";
-"onboarding.calculating.welcome" = "Welcome to a healthier you.";
-"onboarding.calculating.profileCreatedFormat" = "Profile created for %@";
-"onboarding.calculating.medicalAreaSingle" = "1 medical area tracked";
-"onboarding.calculating.medicalAreaFormat" = "%d medical areas tracked";
-"onboarding.calculating.emergencyContact" = "Emergency contact saved";
-"onboarding.calculating.healthConnected" = "Apple Health connected";
-"onboarding.calculating.healthEntrySingle" = "1 health entry added";
-"onboarding.calculating.healthEntryFormat" = "%d health entries added";
-"onboarding.calculating.healthCardReady" = "Health card ready";
-"onboarding.calculating.progressFormat" = "%d of %d configured";
-"onboarding.scanning.scanLabel" = "Scan";
-"onboarding.scanning.scanSubtitleText" = "Point at any document";
-"onboarding.scanning.organizeLabel" = "Organize";
-"onboarding.scanning.organizeSubtitle" = "Auto-categorized by type";
-"onboarding.scanning.shareLabel" = "Share";
-"onboarding.scanning.shareSubtitleText" = "Send to your doctor instantly";
-"onboarding.scanning.scanning" = "Scanning…";
-"onboarding.scanning.bloodTest" = "Blood Test";
-"onboarding.scanning.readyToShare" = "Ready to share";
 
 // MARK: - Tab Bar
 "tabBar.profile" = "Profile";
@@ -256,7 +159,6 @@
 "home.appUpdate.subtitleFormat" = "Version %@ is now available with the latest improvements.";
 "home.appUpdate.updateNow" = "Update Now";
 
-// MARK: - Emergency
 "emergency.title" = "Emergency Card";
 "emergency.subtitle" = "Quick access to vital health info";
 "emergency.inCaseOf" = "IN CASE OF";
@@ -265,7 +167,6 @@
 "emergency.callContact" = "Call Emergency Contact";
 "emergency.share" = "Share";
 
-// MARK: - Documents
 "documents.title" = "Documents";
 "documents.deselectAll" = "Deselect All";
 "documents.selectAll" = "Select All";
@@ -666,7 +567,6 @@
 "medicalSpecialization.urology" = "Urology";
 "medicalSpecialization.other" = "Other";
 
-// MARK: - Calendar
 "calendar.title" = "Calendar";
 "calendar.promoTitle" = "Your health calendar";
 "calendar.promoOpen" = "Open";

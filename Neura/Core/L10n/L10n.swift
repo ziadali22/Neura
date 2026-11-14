@@ -157,54 +157,15 @@ enum L10n {
             static var encrypted: String { "onboarding.welcome.encrypted".l10n() }
         }
 
-        enum StoreAndShare {
-            static var title: String    { "onboarding.storeAndShare.title".l10n() }
-            static var subtitle: String { "onboarding.storeAndShare.subtitle".l10n() }
-            static var q1: String       { "onboarding.storeAndShare.q1".l10n() }
-            static var q2: String       { "onboarding.storeAndShare.q2".l10n() }
-            static var q3: String       { "onboarding.storeAndShare.q3".l10n() }
-            static var q4: String       { "onboarding.storeAndShare.q4".l10n() }
-            static var q5: String       { "onboarding.storeAndShare.q5".l10n() }
-        }
-
         enum QRShare {
             static var title: String            { "onboarding.qrShare.title".l10n() }
             static var subtitle: String         { "onboarding.qrShare.subtitle".l10n() }
             static var mediaAccessibility: String { "onboarding.qrShare.mediaAccessibility".l10n() }
         }
 
-        enum CalendarStep {
-            static var title: String    { "onboarding.calendarStep.title".l10n() }
-            static var subtitle: String { "onboarding.calendarStep.subtitle".l10n() }
-        }
-
-        enum Statistics {
-            static var number: String { "onboarding.statistics.number".l10n() }
-            static var body: String   { "onboarding.statistics.body".l10n() }
-        }
-
-        enum RecordsLocation {
-            static var title: String      { "onboarding.recordsLocation.title".l10n() }
-            static var email: String      { "onboarding.recordsLocation.email".l10n() }
-            static var whatsapp: String   { "onboarding.recordsLocation.whatsapp".l10n() }
-            static var folder: String     { "onboarding.recordsLocation.folder".l10n() }
-            static var shelf: String      { "onboarding.recordsLocation.shelf".l10n() }
-            static var everywhere: String { "onboarding.recordsLocation.everywhere".l10n() }
-        }
-
-        enum DocumentScan {
-            static var title: String { "onboarding.documentScan.title".l10n() }
-            static var subtitle: String { "onboarding.documentScan.subtitle".l10n() }
-        }
-
         enum Privacy {
             static var title: String { "onboarding.privacy.title".l10n() }
             static var subtitle: String { "onboarding.privacy.subtitle".l10n() }
-        }
-
-        enum MedicalAreas {
-            static var title: String { "onboarding.medicalAreas.title".l10n() }
-            static var subtitle: String { "onboarding.medicalAreas.subtitle".l10n() }
         }
 
         enum Profile {
@@ -232,26 +193,6 @@ enum L10n {
         enum ProfileCardIntro {
             static var title: String    { "onboarding.profileCardIntro.title".l10n() }
             static var subtitle: String { "onboarding.profileCardIntro.subtitle".l10n() }
-        }
-
-        enum ProfileCard {
-            static var title: String    { "onboarding.profileCard.title".l10n() }
-            static var subtitle: String { "onboarding.profileCard.subtitle".l10n() }
-            static var useThisCard: String { "onboarding.profileCard.useThisCard".l10n() }
-            static var yourCity: String { "onboarding.profileCard.yourCity".l10n() }
-        }
-
-        enum Emergency {
-            static var title: String { "onboarding.emergency.title".l10n() }
-            static var subtitle: String { "onboarding.emergency.subtitle".l10n() }
-            static var contactName: String { "onboarding.emergency.contactName".l10n() }
-            static var contactNamePlaceholder: String { "onboarding.emergency.contactNamePlaceholder".l10n() }
-            static var phone: String { "onboarding.emergency.phone".l10n() }
-            static var phonePlaceholder: String { "onboarding.emergency.phonePlaceholder".l10n() }
-            static var bloodType: String { "onboarding.emergency.bloodType".l10n() }
-            static var yourNamePlaceholder: String { "onboarding.emergency.yourNamePlaceholder".l10n() }
-            static var contactPlaceholder: String { "onboarding.emergency.contactPlaceholder".l10n() }
-            static var bloodTypePlaceholder: String { "onboarding.emergency.bloodTypePlaceholder".l10n() }
         }
 
         enum Biometrics {
@@ -300,16 +241,6 @@ enum L10n {
             }
         }
 
-        enum HealthData {
-            static var title: String { "onboarding.healthData.title".l10n() }
-            static var subtitle: String { "onboarding.healthData.subtitle".l10n() }
-            static var height: String { "onboarding.healthData.height".l10n() }
-            static var weight: String { "onboarding.healthData.weight".l10n() }
-            static var biologicalSex: String { "onboarding.healthData.biologicalSex".l10n() }
-            static var useThisData: String { "onboarding.healthData.useThisData".l10n() }
-            static var enterManually: String { "onboarding.healthData.enterManually".l10n() }
-        }
-
         enum Medical {
             static var title: String { "onboarding.medical.title".l10n() }
             static var subtitle: String { "onboarding.medical.subtitle".l10n() }
@@ -321,60 +252,6 @@ enum L10n {
             static var conditionsPlaceholder: String { "onboarding.medical.conditionsPlaceholder".l10n() }
         }
 
-        enum Documents {
-            static var title: String { "onboarding.documents.title".l10n() }
-            static var subtitle: String { "onboarding.documents.subtitle".l10n() }
-            static var scanTitle: String { "onboarding.documents.scanTitle".l10n() }
-            static var scanSubtitle: String { "onboarding.documents.scanSubtitle".l10n() }
-            static var categorizeTitle: String { "onboarding.documents.categorizeTitle".l10n() }
-            static var categorizeSubtitle: String { "onboarding.documents.categorizeSubtitle".l10n() }
-            static var qrTitle: String { "onboarding.documents.qrTitle".l10n() }
-            static var qrSubtitle: String { "onboarding.documents.qrSubtitle".l10n() }
-        }
-
-        enum Goals {
-            static var title: String { "onboarding.goals.title".l10n() }
-            static var subtitle: String { "onboarding.goals.subtitle".l10n() }
-        }
-
-        enum Scanning {
-            static var scanLabel: String { "onboarding.scanning.scanLabel".l10n() }
-            static var scanSubtitleText: String { "onboarding.scanning.scanSubtitleText".l10n() }
-            static var organizeLabel: String { "onboarding.scanning.organizeLabel".l10n() }
-            static var organizeSubtitle: String { "onboarding.scanning.organizeSubtitle".l10n() }
-            static var shareLabel: String { "onboarding.scanning.shareLabel".l10n() }
-            static var shareSubtitleText: String { "onboarding.scanning.shareSubtitleText".l10n() }
-            static var scanning: String { "onboarding.scanning.scanning".l10n() }
-            static var bloodTest: String { "onboarding.scanning.bloodTest".l10n() }
-            static var readyToShare: String { "onboarding.scanning.readyToShare".l10n() }
-        }
-
-        enum Calculating {
-            static var building: String { "onboarding.calculating.building".l10n() }
-            static var personalizing: String { "onboarding.calculating.personalizing".l10n() }
-            static var allSet: String { "onboarding.calculating.allSet".l10n() }
-            static func allSetName(_ name: String) -> String {
-                "onboarding.calculating.allSetNameFormat".l10n(args: [name])
-            }
-            static var welcome: String { "onboarding.calculating.welcome".l10n() }
-            static func profileCreated(_ name: String) -> String {
-                "onboarding.calculating.profileCreatedFormat".l10n(args: [name])
-            }
-            static var medicalAreaSingle: String { "onboarding.calculating.medicalAreaSingle".l10n() }
-            static func medicalAreas(_ count: Int) -> String {
-                "onboarding.calculating.medicalAreaFormat".l10n(args: [count])
-            }
-            static var emergencyContact: String { "onboarding.calculating.emergencyContact".l10n() }
-            static var healthConnected: String { "onboarding.calculating.healthConnected".l10n() }
-            static var healthEntrySingle: String { "onboarding.calculating.healthEntrySingle".l10n() }
-            static func healthEntries(_ count: Int) -> String {
-                "onboarding.calculating.healthEntryFormat".l10n(args: [count])
-            }
-            static var healthCardReady: String { "onboarding.calculating.healthCardReady".l10n() }
-            static func progress(_ current: Int, _ total: Int) -> String {
-                "onboarding.calculating.progressFormat".l10n(args: [current, total])
-            }
-        }
     }
 
     // MARK: - Tab Bar
