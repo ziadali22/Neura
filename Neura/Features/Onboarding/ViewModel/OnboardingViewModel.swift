@@ -27,9 +27,17 @@ final class OnboardingViewModel: ObservableObject {
 
     var progress: Double {
         let tracked = OnboardingStep.progressTracked
-        let step = currentStep == .healthData ? .healthKit : currentStep
-        guard let idx = tracked.firstIndex(of: step) else { return 0 }
+        guard let idx = tracked.firstIndex(of: currentStep) else { return 0 }
         return Double(idx + 1) / Double(tracked.count)
+    }
+
+    /// First token of the typed/provider name, or empty when none is set.
+    var readyDisplayName: String {
+        state.name
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+            .split(whereSeparator: { $0.isWhitespace })
+            .first
+            .map(String.init) ?? ""
     }
 
     // MARK: - Navigation
@@ -48,21 +56,19 @@ final class OnboardingViewModel: ObservableObject {
 
     private func performAdvance() {
         direction = 1
-        let next = nextStep(after: currentStep)
-        if next == currentStep {
+        guard let next = currentStep.next else {
             finalize()
-        } else {
-            withAnimation(.spring(response: 0.45, dampingFraction: 0.85)) {
-                currentStep = next
-            }
+            return
+        }
+        withAnimation(.spring(response: 0.45, dampingFraction: 0.85)) {
+            currentStep = next
         }
     }
 
     func goBack() {
         direction = -1
-        let prev = previousStep(before: currentStep)
         withAnimation(.spring(response: 0.45, dampingFraction: 0.85)) {
-            currentStep = prev
+            currentStep = currentStep.previous
         }
     }
 
@@ -73,7 +79,6 @@ final class OnboardingViewModel: ObservableObject {
     }
 
     /// Fires `onboarding_V{appVersion}_{screen}_completed` for the step being left.
-    /// No-ops for steps with no analytics number (e.g. `.calculating`).
     private func trackStepCompleted(via method: CompletionMethod) {
         guard let screen = currentStep.analyticsScreenNumber else { return }
         let version = AnalyticsManager.shared.appVersion
@@ -81,66 +86,6 @@ final class OnboardingViewModel: ObservableObject {
             "onboarding_V\(version)_\(screen)_completed",
             properties: ["via": method.rawValue]
         )
-    }
-
-    private func nextStep(after step: OnboardingStep) -> OnboardingStep {
-        switch step {
-        // Active flow
-        case .stopSearching:    return .storeAndShare
-        case .storeAndShare:    return .statistics
-        case .statistics:       return .documentScan
-        case .documentScan:     return .profileCardIntro
-        case .profileCardIntro: return .qrShare
-        case .qrShare:          return .calendar
-        case .calendar:         return .privacySecurity
-        case .privacySecurity:  return .welcome
-        case .welcome:          return .profile
-        case .profile:          return .location
-        case .location:         return .biometrics
-        case .biometrics:       return .healthKit
-        case .healthKit:        return .profileCard
-        case .profileCard:      return .notifications
-        case .notifications:    return .calculating
-        case .calculating:      return .calculating // sentinel — caller handles completion
-        // Retained but off-flow steps
-        case .recordsLocation:  return .documentScan
-        case .medicalAreas:     return .profile
-        case .emergency:        return .biometrics
-        case .emergencyCard:    return .healthKit
-        case .healthData:       return .medical
-        case .medical:          return .documents
-        case .documents:        return .calculating
-        }
-    }
-
-    private func previousStep(before step: OnboardingStep) -> OnboardingStep {
-        switch step {
-        // Active flow
-        case .stopSearching:    return .stopSearching // first step
-        case .storeAndShare:    return .stopSearching
-        case .statistics:       return .storeAndShare
-        case .documentScan:     return .statistics
-        case .profileCardIntro: return .documentScan
-        case .qrShare:          return .profileCardIntro
-        case .calendar:         return .qrShare
-        case .privacySecurity:  return .calendar
-        case .welcome:          return .privacySecurity
-        case .profile:          return .welcome
-        case .location:         return .profile
-        case .biometrics:       return .location
-        case .healthKit:        return .biometrics
-        case .profileCard:      return .healthKit
-        case .notifications:    return .profileCard
-        case .calculating:      return .notifications
-        // Retained but off-flow steps
-        case .recordsLocation:  return .statistics
-        case .medicalAreas:     return .privacySecurity
-        case .emergency:        return .profileCard
-        case .emergencyCard:    return .biometrics
-        case .healthData:       return .healthKit
-        case .medical:          return .healthKit
-        case .documents:        return .medical
-        }
     }
 
     // MARK: - HealthKit
