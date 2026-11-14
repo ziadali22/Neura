@@ -3,6 +3,7 @@ import SwiftUI
 struct OnboardingView: View {
     let onComplete: () -> Void
     @StateObject private var viewModel = OnboardingViewModel()
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         ZStack(alignment: .top) {
@@ -49,9 +50,8 @@ struct OnboardingView: View {
                 progressBar
             }
 
-            // Back + Skip buttons — left and right aligned
-            HStack {
-                if viewModel.currentStep != .stopSearching {
+            if viewModel.currentStep.showsTopBar {
+                HStack {
                     Button("Back", systemImage: LanguageManager.shared.backChevronSymbol) {
                         HapticManager.light()
                         viewModel.goBack()
@@ -63,15 +63,15 @@ struct OnboardingView: View {
                     .background(Color.surfaceWhite)
                     .clipShape(Circle())
                     .shadow(color: .black.opacity(0.06), radius: 4, x: 0, y: 2)
-                }
-                Spacer()
-                if viewModel.currentStep.isSkippable {
-                    Button(L10n.Common.skip) {
-                        HapticManager.light()
-                        viewModel.skip()
+                    Spacer()
+                    if viewModel.currentStep.isSkippable {
+                        Button(L10n.Common.skip) {
+                            HapticManager.light()
+                            viewModel.skip()
+                        }
+                        .font(.system(size: 15, weight: .medium))
+                        .foregroundStyle(Color.textSecondary)
                     }
-                    .font(.system(size: 15, weight: .medium))
-                    .foregroundStyle(Color.textSecondary)
                 }
             }
         }
@@ -83,14 +83,15 @@ struct OnboardingView: View {
             Capsule()
                 .fill(Color.accent)
                 .frame(width: max(8, 120 * viewModel.progress), height: 4)
-                .animation(.spring(response: 0.5, dampingFraction: 0.8), value: viewModel.progress)
+                .animation(reduceMotion ? nil : .spring(response: 0.5, dampingFraction: 0.8), value: viewModel.progress)
         }
     }
 
     // MARK: - Step Transitions
 
     private var stepTransition: AnyTransition {
-        .asymmetric(
+        if reduceMotion { return .opacity }
+        return .asymmetric(
             insertion: .move(edge: viewModel.direction > 0 ? .trailing : .leading).combined(with: .opacity),
             removal:   .move(edge: viewModel.direction > 0 ? .leading  : .trailing).combined(with: .opacity)
         )
@@ -115,7 +116,7 @@ struct OnboardingView: View {
         }
         .id(viewModel.currentStep)
         .transition(stepTransition)
-        .animation(.spring(response: 0.45, dampingFraction: 0.85), value: viewModel.currentStep)
+        .animation(reduceMotion ? nil : .spring(response: 0.45, dampingFraction: 0.85), value: viewModel.currentStep)
     }
 }
 

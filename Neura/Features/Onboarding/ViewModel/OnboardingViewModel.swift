@@ -60,15 +60,19 @@ final class OnboardingViewModel: ObservableObject {
             finalize()
             return
         }
-        withAnimation(.spring(response: 0.45, dampingFraction: 0.85)) {
-            currentStep = next
-        }
+        animateStepChange { currentStep = next }
     }
 
     func goBack() {
         direction = -1
-        withAnimation(.spring(response: 0.45, dampingFraction: 0.85)) {
-            currentStep = currentStep.previous
+        animateStepChange { currentStep = currentStep.previous }
+    }
+
+    private func animateStepChange(_ update: () -> Void) {
+        if UIAccessibility.isReduceMotionEnabled {
+            update()
+        } else {
+            withAnimation(.spring(response: 0.45, dampingFraction: 0.85), update)
         }
     }
 
