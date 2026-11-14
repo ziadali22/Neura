@@ -2,6 +2,7 @@ import SwiftUI
 
 struct OnboardingHealthKitStep: View {
     @ObservedObject var viewModel: OnboardingViewModel
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var appeared = false
 
     var body: some View {
@@ -24,8 +25,8 @@ struct OnboardingHealthKitStep: View {
 
                     // Benefits
                     VStack(spacing: 12) {
-                        benefitRow("HeightIcon", L10n.Onboarding.HealthKit.importHeight, L10n.Onboarding.HealthKit.importHeightSub)
                         benefitRow("WeightIcon", L10n.Onboarding.HealthKit.importWeight, L10n.Onboarding.HealthKit.importWeightSub)
+                        benefitRow("HeightIcon", L10n.Onboarding.HealthKit.importHeight, L10n.Onboarding.HealthKit.importHeightSub)
                         benefitRow("SexIcon", L10n.Onboarding.HealthKit.importSex, L10n.Onboarding.HealthKit.importSexSub)
                     }
 
@@ -64,7 +65,7 @@ struct OnboardingHealthKitStep: View {
         }
         .task {
             try? await Task.sleep(for: .milliseconds(100))
-            withAnimation(.spring(response: 0.5, dampingFraction: 0.85)) { appeared = true }
+            withAnimation(reduceMotion ? .none : .spring(response: 0.5, dampingFraction: 0.85)) { appeared = true }
         }
     }
 
