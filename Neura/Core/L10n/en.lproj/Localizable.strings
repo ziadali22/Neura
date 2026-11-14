@@ -24,6 +24,7 @@
 "common.saving" = "Saving document...";
 "common.loading" = "Loading...";
 "common.skip" = "Skip";
+"common.continue" = "Continue";
 "common.create" = "Create";
 "common.error" = "Error";
 "common.ok" = "OK";

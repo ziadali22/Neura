@@ -56,4 +56,21 @@ final class LanguageManager {
         currentLanguage = language
         L10n_swift.L10n.shared.language = language.rawValue
     }
+
+    /// First-screen control: English ↔ Romanian only. Leftover Arabic becomes English.
+    var onboardingLanguageToggleTitle: String {
+        currentLanguage == .english
+            ? L10n.Onboarding.Language.switchToRomanian
+            : L10n.Onboarding.Language.switchToEnglish
+    }
+
+    func toggleOnboardingLanguage() {
+        if currentLanguage == .romanian {
+            setLanguage(.english)
+        } else if currentLanguage == .english {
+            setLanguage(.romanian)
+        } else {
+            setLanguage(.english)
+        }
+    }
 }

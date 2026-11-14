@@ -7,34 +7,18 @@ struct OnboardingPrivacyStep: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            Spacer()
+            Spacer(minLength: 16)
 
-            // Concentric circles + Lock illustration
-//            ZStack {
-//                ForEach(0..<3, id: \.self) { i in
-//                    Circle()
-//                        .stroke(Color.stroke.opacity(0.5 - Double(i) * 0.12), lineWidth: 1)
-//                        .frame(
-//                            width: CGFloat(160 + i * 80),
-//                            height: CGFloat(160 + i * 80)
-//                        )
-//                }
-//
-//
-//            }
-//            .accessibilityHidden(true)
-            
             Image("lockImage")
                 .resizable()
                 .scaledToFit()
                 .padding(.horizontal, 24)
-                .scaleEffect(appeared ? 1 : 0.8)
+                .scaleEffect(appeared ? 1 : 0.88)
                 .opacity(appeared ? 1 : 0)
 
-            Spacer()
+            Spacer(minLength: 24)
 
-            // Text content
-            VStack(alignment: .leading, spacing: 12) {
+            VStack(alignment: .leading, spacing: 8) {
                 Text(L10n.Onboarding.Privacy.title)
                     .font(.displayL)
                     .foregroundStyle(Color.textPrimary)
@@ -46,7 +30,7 @@ struct OnboardingPrivacyStep: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.horizontal, 24)
-            .padding(.bottom, 32)
+            .padding(.bottom, 24)
             .opacity(appeared ? 1 : 0)
             .offset(y: appeared ? 0 : 16)
 
@@ -59,7 +43,6 @@ struct OnboardingPrivacyStep: View {
             }
         }
     }
-
 }
 
 #Preview {

@@ -24,6 +24,7 @@
 "common.saving" = "جارٍ حفظ المستند...";
 "common.loading" = "جارٍ التحميل...";
 "common.skip" = "تخطي";
+"common.continue" = "متابعة";
 "common.create" = "إنشاء";
 "common.error" = "خطأ";
 "common.ok" = "حسناً";

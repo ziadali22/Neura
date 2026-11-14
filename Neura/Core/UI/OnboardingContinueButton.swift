@@ -9,7 +9,7 @@ import SwiftUI
 ///   If `secondaryAction` is nil, tapping the secondary calls `action`.
 struct OnboardingContinueButton: View {
     let action: () -> Void
-    var title: String = "Continue"
+    var title: String? = nil
     var isEnabled: Bool = true
     var isLoading: Bool = false
     var leadingIcon: String? = nil
@@ -35,7 +35,7 @@ struct OnboardingContinueButton: View {
                         Image(systemName: icon)
                             .font(.system(size: 16, weight: .semibold))
                     }
-                    Text(title)
+                    Text(title ?? L10n.Common.`continue`)
                         .font(.buttonL)
                 }
                 .foregroundStyle(.white)

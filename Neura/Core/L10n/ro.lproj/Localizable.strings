@@ -24,6 +24,7 @@
 "common.saving" = "Se salvează documentul...";
 "common.loading" = "Se încarcă...";
 "common.skip" = "Omite";
+"common.continue" = "Continuă";
 "common.create" = "Creează";
 "common.error" = "Eroare";
 "common.ok" = "OK";

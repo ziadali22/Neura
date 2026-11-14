@@ -30,6 +30,7 @@ enum L10n {
         static var saving: String { "common.saving".l10n() }
         static var loading: String { "common.loading".l10n() }
         static var skip: String { "common.skip".l10n() }
+        static var `continue`: String { "common.continue".l10n() }
         static var create: String { "common.create".l10n() }
         static var error: String { "common.error".l10n() }
         static var ok: String { "common.ok".l10n() }
