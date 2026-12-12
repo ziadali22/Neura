@@ -3,6 +3,7 @@ import SwiftUI
 struct OnboardingView: View {
     let onComplete: () -> Void
     @StateObject private var viewModel = OnboardingViewModel()
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         ZStack(alignment: .top) {
@@ -49,9 +50,8 @@ struct OnboardingView: View {
                 progressBar
             }
 
-            // Back + Skip buttons — left and right aligned
-            HStack {
-                if viewModel.currentStep != .stopSearching {
+            if viewModel.currentStep.showsTopBar {
+                HStack {
                     Button("Back", systemImage: LanguageManager.shared.backChevronSymbol) {
                         HapticManager.light()
                         viewModel.goBack()
@@ -63,15 +63,15 @@ struct OnboardingView: View {
                     .background(Color.surfaceWhite)
                     .clipShape(Circle())
                     .shadow(color: .black.opacity(0.06), radius: 4, x: 0, y: 2)
-                }
-                Spacer()
-                if viewModel.currentStep.isSkippable {
-                    Button(L10n.Common.skip) {
-                        HapticManager.light()
-                        viewModel.skip()
+                    Spacer()
+                    if viewModel.currentStep.isSkippable {
+                        Button(L10n.Common.skip) {
+                            HapticManager.light()
+                            viewModel.skip()
+                        }
+                        .font(.system(size: 15, weight: .medium))
+                        .foregroundStyle(Color.textSecondary)
                     }
-                    .font(.system(size: 15, weight: .medium))
-                    .foregroundStyle(Color.textSecondary)
                 }
             }
         }
@@ -83,14 +83,15 @@ struct OnboardingView: View {
             Capsule()
                 .fill(Color.accent)
                 .frame(width: max(8, 120 * viewModel.progress), height: 4)
-                .animation(.spring(response: 0.5, dampingFraction: 0.8), value: viewModel.progress)
+                .animation(reduceMotion ? nil : .spring(response: 0.5, dampingFraction: 0.8), value: viewModel.progress)
         }
     }
 
     // MARK: - Step Transitions
 
     private var stepTransition: AnyTransition {
-        .asymmetric(
+        if reduceMotion { return .opacity }
+        return .asymmetric(
             insertion: .move(edge: viewModel.direction > 0 ? .trailing : .leading).combined(with: .opacity),
             removal:   .move(edge: viewModel.direction > 0 ? .leading  : .trailing).combined(with: .opacity)
         )
@@ -100,34 +101,22 @@ struct OnboardingView: View {
     private var stepContent: some View {
         Group {
             switch viewModel.currentStep {
-            case .welcome:         OnboardingWelcomeStep(viewModel: viewModel)
-            case .stopSearching:   OnboardingStopSearchingStep(viewModel: viewModel)
-            case .qrShare:         OnboardingQRShareStep(viewModel: viewModel)
-            case .calendar:        OnboardingCalendarStep(viewModel: viewModel)
-            case .storeAndShare:   OnboardingStoreAndShareStep(viewModel: viewModel)
-            case .statistics:      OnboardingStatisticsStep(viewModel: viewModel)
-            case .recordsLocation: OnboardingRecordsLocationStep(viewModel: viewModel)
-            case .documentScan:    OnboardingDocumentScanStep(viewModel: viewModel)
-            case .privacySecurity: OnboardingPrivacyStep(viewModel: viewModel)
-            case .medicalAreas:    OnboardingMedicalAreasStep(viewModel: viewModel)
-            case .profile:         OnboardingProfileStep(viewModel: viewModel)
-            case .location:        OnboardingLocationStep(viewModel: viewModel)
+            case .stopSearching:    OnboardingStopSearchingStep(viewModel: viewModel)
             case .profileCardIntro: OnboardingProfileCardIntroStep(viewModel: viewModel)
-            case .profileCard:      OnboardingProfileCardStep(viewModel: viewModel)
-            case .emergency:       OnboardingEmergencyStep(viewModel: viewModel)
-            case .biometrics:      OnboardingBiometricsStep(viewModel: viewModel)
-            case .emergencyCard:   OnboardingCardStep(viewModel: viewModel)
-            case .healthKit:       OnboardingHealthKitStep(viewModel: viewModel)
-            case .healthData:      OnboardingHealthDataStep(viewModel: viewModel)
-            case .medical:         OnboardingMedicalStep(viewModel: viewModel)
-            case .documents:       OnboardingDocumentsStep(viewModel: viewModel)
-            case .notifications:   OnboardingNotificationsStep(viewModel: viewModel)
-            case .calculating:     OnboardingCalculatingStep(viewModel: viewModel)
+            case .qrShare:          OnboardingQRShareStep(viewModel: viewModel)
+            case .privacySecurity:  OnboardingPrivacyStep(viewModel: viewModel)
+            case .welcome:          OnboardingWelcomeStep(viewModel: viewModel)
+            case .profile:          OnboardingProfileStep(viewModel: viewModel)
+            case .location:         OnboardingLocationStep(viewModel: viewModel)
+            case .biometrics:       OnboardingBiometricsStep(viewModel: viewModel)
+            case .healthKit:        OnboardingHealthKitStep(viewModel: viewModel)
+            case .ready:            OnboardingReadyStep(viewModel: viewModel)
+            case .notifications:    OnboardingNotificationsStep(viewModel: viewModel)
             }
         }
         .id(viewModel.currentStep)
         .transition(stepTransition)
-        .animation(.spring(response: 0.45, dampingFraction: 0.85), value: viewModel.currentStep)
+        .animation(reduceMotion ? nil : .spring(response: 0.45, dampingFraction: 0.85), value: viewModel.currentStep)
     }
 }
 

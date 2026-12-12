@@ -18,6 +18,7 @@
 		42A11D452FD230E200473A1E /* Mixpanel in Frameworks */ = {isa = PBXBuildFile; productRef = 42A11D442FD230E200473A1E /* Mixpanel */; };
 		42FB00032FD4000000FB0001 /* FacebookCore in Frameworks */ = {isa = PBXBuildFile; productRef = 42FB00022FD4000000FB0001 /* FacebookCore */; };
 		BB00A3002F4C801C00BC0001 /* L10n-swift in Frameworks */ = {isa = PBXBuildFile; productRef = BB00A2002F4C801C00BC0001 /* L10n-swift */; };
+		42CC00012FE0000000CC0001 /* FirebaseCrashlytics in Frameworks */ = {isa = PBXBuildFile; productRef = 42CC00022FE0000000CC0001 /* FirebaseCrashlytics */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -59,6 +60,7 @@
 				42A11D452FD230E200473A1E /* Mixpanel in Frameworks */,
 				42FB00032FD4000000FB0001 /* FacebookCore in Frameworks */,
 				42677F612F772B4700BC08A2 /* FirebaseCore in Frameworks */,
+				42CC00012FE0000000CC0001 /* FirebaseCrashlytics in Frameworks */,
 				42677F772F786ACB00BC08A2 /* GoogleSignIn in Frameworks */,
 				BB00A3002F4C801C00BC0001 /* L10n-swift in Frameworks */,
 			);
@@ -101,6 +103,7 @@
 				992DECD42F4C801C003CF200 /* Sources */,
 				992DECD52F4C801C003CF200 /* Frameworks */,
 				992DECD62F4C801C003CF200 /* Resources */,
+				42CC00032FE0000000CC0001 /* Upload Crashlytics dSYMs */,
 			);
 			buildRules = (
 			);
@@ -122,6 +125,7 @@
 				4258089C2FCF011700EC4817 /* Lottie */,
 				42A11D442FD230E200473A1E /* Mixpanel */,
 				42FB00022FD4000000FB0001 /* FacebookCore */,
+				42CC00022FE0000000CC0001 /* FirebaseCrashlytics */,
 			);
 			productName = Neura;
 			productReference = 992DECD82F4C801C003CF200 /* Neura.app */;
@@ -180,6 +184,34 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		42CC00032FE0000000CC0001 /* Upload Crashlytics dSYMs */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${DWARF_DSYM_FOLDER_PATH}/${DWARF_DSYM_FILE_NAME}",
+				"${DWARF_DSYM_FOLDER_PATH}/${DWARF_DSYM_FILE_NAME}/Contents/Resources/DWARF/${PRODUCT_NAME}",
+				"${DWARF_DSYM_FOLDER_PATH}/${DWARF_DSYM_FILE_NAME}/Contents/Info.plist",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/GoogleService-Info.plist",
+				"$(TARGET_BUILD_DIR)/$(EXECUTABLE_PATH)",
+			);
+			name = "Upload Crashlytics dSYMs";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "if [ \"${CONFIGURATION}\" != \"Release\" ]; then\n  echo \"Skipping Crashlytics dSYM upload for ${CONFIGURATION}\"\n  exit 0\nfi\n\"${BUILD_DIR%/Build/*}/SourcePackages/checkouts/firebase-ios-sdk/Crashlytics/run\"\n";
+			showEnvVarsInLog = 0;
+		};
+/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		992DECD42F4C801C003CF200 /* Sources */ = {
@@ -316,6 +348,7 @@
 		992DECE42F4C801E003CF200 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = Neura/Neura.entitlements;
@@ -358,6 +391,7 @@
 		992DECE52F4C801E003CF200 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = Neura/Neura.entitlements;
@@ -526,6 +560,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = BB00A1002F4C801C00BC0001 /* XCRemoteSwiftPackageReference "L10n-swift" */;
 			productName = "L10n-swift";
+		};
+		42CC00022FE0000000CC0001 /* FirebaseCrashlytics */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 42677F5F2F772B4700BC08A2 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCrashlytics;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

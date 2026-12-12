@@ -2,6 +2,7 @@ import SwiftUI
 
 struct OnboardingBiometricsStep: View {
     @ObservedObject var viewModel: OnboardingViewModel
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var appeared = false
     @State private var isRequesting = false
 
@@ -9,7 +10,6 @@ struct OnboardingBiometricsStep: View {
         VStack(spacing: 0) {
             Spacer()
 
-            // Icon — centered, larger
             ZStack {
                 Circle()
                     .fill(Color.accent.opacity(0.08))
@@ -21,17 +21,19 @@ struct OnboardingBiometricsStep: View {
                     .font(.system(size: 60))
                     .foregroundStyle(Color.accent)
             }
+            .accessibilityHidden(true)
             .scaleEffect(appeared ? 1 : 0.7)
             .opacity(appeared ? 1 : 0)
-            .animation(.spring(response: 0.6, dampingFraction: 0.8), value: appeared)
+            .animation(
+                reduceMotion ? .none : .spring(response: 0.6, dampingFraction: 0.8),
+                value: appeared
+            )
 
             Spacer()
 
-            // Title + subtitle near continue button
             VStack(alignment: .leading, spacing: 8) {
                 Text(L10n.Onboarding.Biometrics.title)
                     .font(.displayL)
-                    .fontWeight(.bold)
                     .foregroundStyle(Color.textPrimary)
 
                 Text(L10n.Onboarding.Biometrics.subtitle(viewModel.biometricLabel))
@@ -43,24 +45,24 @@ struct OnboardingBiometricsStep: View {
             .padding(.horizontal, 24)
             .padding(.bottom, 24)
             .opacity(appeared ? 1 : 0)
-            .offset(y: appeared ? 0 : 20)
-            .animation(.spring(response: 0.6, dampingFraction: 0.85), value: appeared)
+            .offset(y: appeared ? 0 : 16)
 
             OnboardingContinueButton(
                 action: requestBiometrics,
                 title: L10n.Onboarding.Biometrics.enable(viewModel.biometricLabel),
                 isLoading: isRequesting,
                 leadingIcon: viewModel.biometricIcon,
-                secondaryTitle: L10n.Common.maybeLater,
+                secondaryTitle: L10n.Common.notNow,
                 secondaryAction: viewModel.skip
             )
             .opacity(appeared ? 1 : 0)
-            .offset(y: appeared ? 0 : 20)
-            .animation(.spring(response: 0.6, dampingFraction: 0.85), value: appeared)
+            .offset(y: appeared ? 0 : 16)
         }
         .task {
             try? await Task.sleep(for: .milliseconds(150))
-            appeared = true
+            withAnimation(reduceMotion ? .none : .spring(response: 0.6, dampingFraction: 0.85)) {
+                appeared = true
+            }
         }
     }
 

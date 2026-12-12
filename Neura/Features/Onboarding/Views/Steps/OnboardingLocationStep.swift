@@ -2,6 +2,7 @@ import SwiftUI
 
 struct OnboardingLocationStep: View {
     @ObservedObject var viewModel: OnboardingViewModel
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @StateObject private var locationDetector = LocationDetector()
     @State private var appeared = false
     @FocusState private var focusedField: Field?
@@ -148,7 +149,7 @@ struct OnboardingLocationStep: View {
         }
         .task {
             try? await Task.sleep(for: .milliseconds(100))
-            withAnimation(.spring(response: 0.5, dampingFraction: 0.85)) { appeared = true }
+            withAnimation(reduceMotion ? .none : .spring(response: 0.5, dampingFraction: 0.85)) { appeared = true }
         }
     }
 

@@ -30,8 +30,7 @@ struct OnboardingNotificationsStep: View {
 
             Spacer(minLength: 24)
 
-            // Text block
-            VStack(alignment: .leading, spacing: 10) {
+            VStack(alignment: .leading, spacing: 8) {
                 Text(L10n.Onboarding.Notifications.title)
                     .font(.displayL)
                     .foregroundStyle(Color.textPrimary)

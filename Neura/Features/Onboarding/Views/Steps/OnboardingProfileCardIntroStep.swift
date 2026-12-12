@@ -39,6 +39,7 @@ struct OnboardingProfileCardIntroStep: View {
                 Text(L10n.Onboarding.ProfileCardIntro.title)
                     .font(.displayL)
                     .foregroundStyle(Color.textPrimary)
+                    .fixedSize(horizontal: false, vertical: true)
                     .opacity(showTitle ? 1 : 0)
                     .offset(y: showTitle ? 0 : 16)
                     .animation(
