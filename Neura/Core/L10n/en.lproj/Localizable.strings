@@ -32,7 +32,7 @@
 "common.confirm" = "Confirm";
 
 // MARK: - Onboarding Stop Searching
-"onboarding.stopSearching.title" = "Your medical records are everywhere";
+"onboarding.stopSearching.title" = "Your medical records\nare everywhere";
 "onboarding.stopSearching.subtitle" = "But when you need them, they're nowhere to be found.";
 
 // MARK: - Onboarding Language

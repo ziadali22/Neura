@@ -6,8 +6,7 @@ struct DocumentViewerView: View {
     var onEdit: ((DocumentMetadata, DocumentPreviewContent) -> Void)?
 
     @State private var document: Document
-    @State private var showEditSheet = false
-    @State private var editPreview: DocumentPreviewContent?
+    @State private var editSession: EditSession?
     @State private var isPreparingEdit = false
     @State private var contentRefreshID = UUID()
 
@@ -87,14 +86,12 @@ struct DocumentViewerView: View {
         .sheet(isPresented: $showInfo) {
             documentInfoSheet
         }
-        .sheet(isPresented: $showEditSheet) {
-            if let preview = editPreview {
-                DocumentMetadataView(
-                    preview: preview,
-                    editingDocument: document
-                ) { metadata, updatedPreview in
-                    applyEdit(metadata: metadata, preview: updatedPreview)
-                }
+        .sheet(item: $editSession) { session in
+            DocumentMetadataView(
+                preview: session.preview,
+                editingDocument: document
+            ) { metadata, updatedPreview in
+                applyEdit(metadata: metadata, preview: updatedPreview)
             }
         }
         .sheet(isPresented: $showShareQR) {
@@ -500,15 +497,13 @@ private extension DocumentViewerView {
         switch document.documentType {
         case .pdf:
             // Imported PDF -> metadata only, read-only file row.
-            editPreview = .importedFile(document.fileURL)
-            showEditSheet = true
+            editSession = EditSession(preview: .importedFile(document.fileURL))
         case .image:
             if let image = try? DocumentFileManager.shared.loadImage(url: document.fileURL) {
-                editPreview = .scannedImages([image])
+                editSession = EditSession(preview: .scannedImages([image]))
             } else {
-                editPreview = .importedFile(document.fileURL)
+                editSession = EditSession(preview: .importedFile(document.fileURL))
             }
-            showEditSheet = true
         case .scan:
             isPreparingEdit = true
             let url = document.fileURL
@@ -517,8 +512,7 @@ private extension DocumentViewerView {
                 DispatchQueue.main.async {
                     isPreparingEdit = false
                     // Fall back to metadata-only if rendering failed.
-                    editPreview = images.isEmpty ? .importedFile(url) : .scannedImages(images)
-                    showEditSheet = true
+                    editSession = EditSession(preview: images.isEmpty ? .importedFile(url) : .scannedImages(images))
                 }
             }
         }
@@ -562,6 +556,15 @@ private extension DocumentViewerView {
         // Force the PDF/image view to reload the (possibly overwritten) file.
         contentRefreshID = UUID()
     }
+}
+
+// MARK: - Edit Session
+
+/// Drives the edit sheet via `.sheet(item:)` so the sheet only presents once
+/// its preview content exists (avoids a blank sheet from stale captured state).
+private struct EditSession: Identifiable {
+    let id = UUID()
+    let preview: DocumentPreviewContent
 }
 
 // MARK: - Flow Tags View

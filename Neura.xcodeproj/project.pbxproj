@@ -16,9 +16,9 @@
 		42677F772F786ACB00BC08A2 /* GoogleSignIn in Frameworks */ = {isa = PBXBuildFile; productRef = 42677F762F786ACB00BC08A2 /* GoogleSignIn */; };
 		42677F792F786ACB00BC08A2 /* GoogleSignInSwift in Frameworks */ = {isa = PBXBuildFile; productRef = 42677F782F786ACB00BC08A2 /* GoogleSignInSwift */; };
 		42A11D452FD230E200473A1E /* Mixpanel in Frameworks */ = {isa = PBXBuildFile; productRef = 42A11D442FD230E200473A1E /* Mixpanel */; };
+		42CC00012FE0000000CC0001 /* FirebaseCrashlytics in Frameworks */ = {isa = PBXBuildFile; productRef = 42CC00022FE0000000CC0001 /* FirebaseCrashlytics */; };
 		42FB00032FD4000000FB0001 /* FacebookCore in Frameworks */ = {isa = PBXBuildFile; productRef = 42FB00022FD4000000FB0001 /* FacebookCore */; };
 		BB00A3002F4C801C00BC0001 /* L10n-swift in Frameworks */ = {isa = PBXBuildFile; productRef = BB00A2002F4C801C00BC0001 /* L10n-swift */; };
-		42CC00012FE0000000CC0001 /* FirebaseCrashlytics in Frameworks */ = {isa = PBXBuildFile; productRef = 42CC00022FE0000000CC0001 /* FirebaseCrashlytics */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -348,14 +348,14 @@
 		992DECE42F4C801E003CF200 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = Neura/Neura.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 9;
+				CURRENT_PROJECT_VERSION = 3;
 				DEVELOPMENT_TEAM = 7N5DS8U658;
 				ENABLE_PREVIEWS = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Neura/Info.plist;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
@@ -371,7 +371,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.7;
+				MARKETING_VERSION = 1.8;
 				PRODUCT_BUNDLE_IDENTIFIER = com.Neura.health;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
@@ -391,14 +391,14 @@
 		992DECE52F4C801E003CF200 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = Neura/Neura.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 9;
+				CURRENT_PROJECT_VERSION = 3;
 				DEVELOPMENT_TEAM = 7N5DS8U658;
 				ENABLE_PREVIEWS = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Neura/Info.plist;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
@@ -414,7 +414,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.7;
+				MARKETING_VERSION = 1.8;
 				PRODUCT_BUNDLE_IDENTIFIER = com.Neura.health;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
@@ -551,6 +551,11 @@
 			package = 42A11D432FD230E200473A1E /* XCRemoteSwiftPackageReference "mixpanel-swift" */;
 			productName = Mixpanel;
 		};
+		42CC00022FE0000000CC0001 /* FirebaseCrashlytics */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 42677F5F2F772B4700BC08A2 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCrashlytics;
+		};
 		42FB00022FD4000000FB0001 /* FacebookCore */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 42FB00012FD4000000FB0001 /* XCRemoteSwiftPackageReference "facebook-ios-sdk" */;
@@ -560,11 +565,6 @@
 			isa = XCSwiftPackageProductDependency;
 			package = BB00A1002F4C801C00BC0001 /* XCRemoteSwiftPackageReference "L10n-swift" */;
 			productName = "L10n-swift";
-		};
-		42CC00022FE0000000CC0001 /* FirebaseCrashlytics */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 42677F5F2F772B4700BC08A2 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
-			productName = FirebaseCrashlytics;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

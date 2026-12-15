@@ -32,7 +32,7 @@
 "common.confirm" = "تأكيد";
 
 // MARK: - Onboarding Stop Searching
-"onboarding.stopSearching.title" = "سجلاتك الطبية في كل مكان";
+"onboarding.stopSearching.title" = "سجلاتك الطبية\nفي كل مكان";
 "onboarding.stopSearching.subtitle" = "لكن عندما تحتاجها، لا تجدها في أي مكان.";
 
 // MARK: - Onboarding Language

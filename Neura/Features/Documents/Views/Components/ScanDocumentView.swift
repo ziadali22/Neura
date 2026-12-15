@@ -1,5 +1,7 @@
 import SwiftUI
 import PhotosUI
+import PDFKit
+import QuickLook
 
 // MARK: - Document Metadata
 
@@ -39,6 +41,11 @@ struct DocumentMetadataView: View {
     @State private var showPhotoPicker = false
     @State private var selectedPhotoItems: [PhotosPickerItem] = []
     @State private var hasExpiry = false
+    @State private var fileThumbnail: UIImage?
+    /// The imported file shown full screen in QuickLook, nil when closed.
+    @State private var quickLookURL: URL?
+    /// Whether we opened security-scoped access for the QuickLook session.
+    @State private var quickLookHasAccess = false
     @FocusState private var focusedField: Field?
 
     private enum Field: Hashable {
@@ -217,15 +224,64 @@ struct DocumentMetadataView: View {
     }
 
     private func importedFilePreview(url: URL) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Button {
+                openQuickLook(url)
+            } label: {
+                importedFileRow(url: url)
+            }
+            .buttonStyle(ScaleButtonStyle())
+            .accessibilityHint(L10n.Documents.Metadata.previewHint)
+
+            Text(L10n.Documents.Metadata.previewHint)
+                .font(.captionS)
+                .foregroundStyle(Color.textTertiary)
+                .accessibilityHidden(true)
+        }
+        .quickLookPreview($quickLookURL)
+        .onChange(of: quickLookURL) { _, newValue in
+            guard newValue == nil, quickLookHasAccess else { return }
+            url.stopAccessingSecurityScopedResource()
+            quickLookHasAccess = false
+        }
+    }
+
+    /// Files picked from the Files app are security-scoped: keep access open
+    /// while QuickLook reads the file, and release it when the preview closes.
+    private func openQuickLook(_ url: URL) {
+        focusedField = nil
+        if !quickLookHasAccess {
+            quickLookHasAccess = url.startAccessingSecurityScopedResource()
+        }
+        quickLookURL = url
+    }
+
+    private func importedFileRow(url: URL) -> some View {
         HStack(spacing: 14) {
             ZStack {
                 RoundedRectangle(cornerRadius: 14)
                     .fill(Color.accent.opacity(0.12))
-                    .frame(width: 64, height: 64)
 
-                Image(systemName: fileIcon(for: url))
-                    .font(.system(size: 28))
-                    .foregroundColor(.accent)
+                if let fileThumbnail {
+                    Image(uiImage: fileThumbnail)
+                        .resizable()
+                        .scaledToFill()
+                        .transition(.opacity)
+                } else {
+                    Image(systemName: fileIcon(for: url))
+                        .font(.system(size: 28))
+                        .foregroundColor(.accent)
+                }
+            }
+            .frame(width: 64, height: 64)
+            .clipShape(RoundedRectangle(cornerRadius: 14))
+            .overlay(
+                RoundedRectangle(cornerRadius: 14)
+                    .stroke(Color.stroke, lineWidth: fileThumbnail == nil ? 0 : 1)
+            )
+            .task(id: url) {
+                let image = await Self.makeThumbnail(for: url, side: 64 * 3)
+                withAnimation(.easeOut(duration: 0.2)) { fileThumbnail = image }
             }
 
             VStack(alignment: .leading, spacing: 4) {
@@ -240,7 +296,12 @@ struct DocumentMetadataView: View {
             }
 
             Spacer()
+
+            Image(systemName: "arrow.up.left.and.arrow.down.right")
+                .font(.system(size: 15, weight: .medium))
+                .foregroundColor(.textTertiary)
         }
+        .contentShape(Rectangle())
     }
 
     // MARK: - Category Section
@@ -538,6 +599,26 @@ struct DocumentMetadataView: View {
             let name = url.deletingPathExtension().lastPathComponent
             return name.isEmpty ? "Document - \(date)" : name
         }
+    }
+
+    /// First page of a PDF, or the image itself, scaled to fit `side` pixels.
+    /// Runs off the main thread; returns nil if the file can't be read.
+    private static func makeThumbnail(for url: URL, side: CGFloat) async -> UIImage? {
+        await Task.detached(priority: .userInitiated) {
+            let didAccess = url.startAccessingSecurityScopedResource()
+            defer { if didAccess { url.stopAccessingSecurityScopedResource() } }
+
+            let size = CGSize(width: side, height: side)
+            if url.pathExtension.lowercased() == "pdf" {
+                return PDFDocument(url: url)?.page(at: 0)?.thumbnail(of: size, for: .mediaBox)
+            }
+            guard let image = UIImage(contentsOfFile: url.path),
+                  image.size.width > 0, image.size.height > 0 else { return nil }
+            // preparingThumbnail stretches to the exact size, so keep the aspect ratio.
+            let scale = side / max(image.size.width, image.size.height)
+            let fitted = CGSize(width: image.size.width * scale, height: image.size.height * scale)
+            return image.preparingThumbnail(of: fitted)
+        }.value
     }
 
     private func fileIcon(for url: URL) -> String {

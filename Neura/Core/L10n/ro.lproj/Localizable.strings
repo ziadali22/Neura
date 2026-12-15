@@ -32,7 +32,7 @@
 "common.confirm" = "Confirmă";
 
 // MARK: - Onboarding Stop Searching
-"onboarding.stopSearching.title" = "Documentele tale medicale sunt peste tot";
+"onboarding.stopSearching.title" = "Documentele tale medicale\nsunt peste tot";
 "onboarding.stopSearching.subtitle" = "Dar când ai nevoie de ele, nu le găsești nicăieri.";
 
 // MARK: - Onboarding Language

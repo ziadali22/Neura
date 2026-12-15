@@ -1,34 +1,61 @@
 import SwiftUI
+import AVFoundation
 
 struct OnboardingStopSearchingStep: View {
     @ObservedObject var viewModel: OnboardingViewModel
     @Environment(LanguageManager.self) private var languageManager
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
+    @State private var player = AVQueuePlayer()
+    @State private var looper: AVPlayerLooper?
     @State private var showHero = false
     @State private var showText = false
     @State private var showButton = false
 
+    /// Figma `2864:9919` on a 430×932 frame.
+    private enum Layout {
+        static let frameHeight: CGFloat = 932
+        static let heroHeight: CGFloat = 608
+        static let heroToText: CGFloat = 50
+        static let textInset: CGFloat = 22
+        static let titleSubtitleSpacing: CGFloat = 12
+        /// Figma chrome y=70 minus 44pt status bar.
+        static let chromeBelowStatusBar: CGFloat = 26
+    }
+
     var body: some View {
-        VStack(spacing: 0) {
-            ZStack(alignment: .top) {
-                scatteredRecordsHero
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+        GeometryReader { geo in
+            let topInset = geo.safeAreaInsets.top
+            let fullHeight = geo.size.height + topInset + geo.safeAreaInsets.bottom
+            let heroHeight = fullHeight * (Layout.heroHeight / Layout.frameHeight)
+            let layoutHeroHeight = max(heroHeight - topInset, 0)
 
-                topChrome
+            VStack(spacing: 0) {
+                ZStack(alignment: .top) {
+                    loopingHero
+                        .frame(width: geo.size.width, height: heroHeight)
+                        .offset(y: -topInset)
+
+                    topChrome
+                        .padding(.top, Layout.chromeBelowStatusBar)
+                }
+                .frame(height: layoutHeroHeight, alignment: .top)
+
+                textSection
+
+                Spacer(minLength: 8)
+
+                OnboardingContinueButton(action: viewModel.advance)
+                    .opacity(showButton ? 1 : 0)
+                    .offset(y: showButton ? 0 : 24)
+                    .animation(
+                        reduceMotion ? .none : .spring(response: 0.55, dampingFraction: 0.85),
+                        value: showButton
+                    )
             }
-
-            textSection
-
-            OnboardingContinueButton(action: viewModel.advance)
-                .opacity(showButton ? 1 : 0)
-                .offset(y: showButton ? 0 : 24)
-                .animation(
-                    reduceMotion ? .none : .spring(response: 0.55, dampingFraction: 0.85),
-                    value: showButton
-                )
         }
         .task { await runAnimationSequence() }
+        .onDisappear { player.pause() }
     }
 
     // MARK: - Chrome
@@ -41,7 +68,7 @@ struct OnboardingStopSearchingStep: View {
             }
             .font(.bodyS)
             .foregroundStyle(Color.textPrimary)
-            .padding(.horizontal, 16)
+            .padding(.horizontal, 12)
             .frame(minHeight: 44)
             .background(Color.surfaceWhite)
             .clipShape(Capsule())
@@ -59,67 +86,45 @@ struct OnboardingStopSearchingStep: View {
             .frame(minHeight: 44)
             .buttonStyle(ScaleButtonStyle())
         }
-        .padding(.horizontal, 20)
-        .padding(.top, 8)
+        .padding(.leading, 20)
+        .padding(.trailing, 24)
     }
 
     // MARK: - Hero
 
-    /// Figma 2864:9919 — scattered folder names as the “records everywhere” art.
-    /// English labels stay as illustration (they are file-location names, not UI copy).
-    private var scatteredRecordsHero: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            scatteredWord("Screenshots", opacity: 0.22)
-            scatteredWord("Shoebox", opacity: 0.35)
-            HStack(spacing: 8) {
-                Image(systemName: "arrow.right")
-                    .font(.displayArt)
-                Text("Notes")
-                    .font(.displayArt)
-                    .lineLimit(1)
-            }
-            .foregroundStyle(Color.accent)
-            .padding(.vertical, 4)
-            scatteredWord("Downloads", opacity: 0.45)
-            scatteredWord("Glovebox", opacity: 0.32)
-            scatteredWord("Email", opacity: 0.20)
-        }
-        .padding(.leading, 20)
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
-        .clipped()
-        .accessibilityHidden(true)
-        .scaleEffect(showHero ? 1 : 0.96)
-        .opacity(showHero ? 1 : 0)
-        .animation(
-            reduceMotion ? .none : .spring(response: 0.55, dampingFraction: 0.78),
-            value: showHero
-        )
-    }
-
-    private func scatteredWord(_ text: String, opacity: Double) -> some View {
-        Text(text)
-            .font(.displayArt)
-            .foregroundStyle(Color.accent.opacity(opacity))
-            .lineLimit(1)
-            .fixedSize(horizontal: true, vertical: false)
+    /// Figma 2864:9920 — looping “records everywhere” GIF converted to MP4.
+    private var loopingHero: some View {
+        VideoPlayerView(player: player, videoGravity: .resizeAspectFill)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .clipped()
+            .accessibilityHidden(true)
+            .opacity(showHero ? 1 : 0)
+            .animation(
+                reduceMotion ? .none : .spring(response: 0.55, dampingFraction: 0.78),
+                value: showHero
+            )
     }
 
     // MARK: - Copy
 
     private var textSection: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: Layout.titleSubtitleSpacing) {
             Text(L10n.Onboarding.StopSearching.title)
-                .font(.displayL)
+                .font(.displayXL)
+                .fontWeight(.bold)
                 .foregroundStyle(Color.textPrimary)
+                .multilineTextAlignment(.leading)
+                .lineLimit(2)
+                .fixedSize(horizontal: false, vertical: true)
 
             Text(L10n.Onboarding.StopSearching.subtitle)
-                .font(.bodyL)
+                .bodyLStyle()
                 .foregroundStyle(Color.textSecondary)
                 .fixedSize(horizontal: false, vertical: true)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.horizontal, 24)
-        .padding(.bottom, 24)
+        .padding(.horizontal, Layout.textInset)
+        .padding(.top, Layout.heroToText)
         .opacity(showText ? 1 : 0)
         .offset(y: showText ? 0 : 16)
         .animation(
@@ -132,6 +137,8 @@ struct OnboardingStopSearchingStep: View {
 
     @MainActor
     private func runAnimationSequence() async {
+        setupLoopingPlayer()
+
         guard !reduceMotion else {
             showHero = true
             showText = true
@@ -144,6 +151,36 @@ struct OnboardingStopSearchingStep: View {
         showText = true
         try? await Task.sleep(for: .milliseconds(180))
         showButton = true
+    }
+
+    private func setupLoopingPlayer() {
+        player.isMuted = true
+        let shouldLoop = !reduceMotion
+        Task.detached(priority: .userInitiated) {
+            guard let url = Self.videoURL() else { return }
+            let item = AVPlayerItem(url: url)
+            await MainActor.run {
+                if shouldLoop {
+                    self.looper = AVPlayerLooper(player: self.player, templateItem: item)
+                    self.player.play()
+                } else {
+                    self.player.replaceCurrentItem(with: item)
+                    self.player.pause()
+                }
+            }
+        }
+    }
+
+    private nonisolated static func videoURL() -> URL? {
+        if let url = Bundle.main.url(forResource: "StopSearchingVideo", withExtension: "mp4") {
+            return url
+        }
+        let tmp = FileManager.default.temporaryDirectory
+            .appendingPathComponent("StopSearchingVideo.mp4")
+        if FileManager.default.fileExists(atPath: tmp.path) { return tmp }
+        guard let data = NSDataAsset(name: "StopSearchingVideo")?.data,
+              (try? data.write(to: tmp)) != nil else { return nil }
+        return tmp
     }
 }
 

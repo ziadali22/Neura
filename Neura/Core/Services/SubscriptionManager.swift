@@ -16,7 +16,7 @@ final class SubscriptionManager: ObservableObject {
 
     /// App Store Connect product identifiers. Must match exactly or products fail to load.
     enum Product_ID {
-        static let monthly = "com.neura.monthly"
+        static let monthly = "com.neura.monthly.9"
         static let annual = "com.neura.annual"
         static let all = [annual, monthly]
     }

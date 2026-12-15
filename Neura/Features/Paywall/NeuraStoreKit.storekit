@@ -60,7 +60,7 @@
               "locale" : "en_GB"
             }
           ],
-          "productID" : "com.neura.monthly",
+          "productID" : "com.neura.monthly.9",
           "recurringSubscriptionPeriod" : "P1M",
           "referenceName" : "Monthly",
           "subscriptionGroupID" : "22136151",
